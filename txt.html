@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Youn-jung Aesthetic Hub</title>
+    <style>
+        :root {
+            --japan-pink: #f7d8ba;
+            --japan-blue: #2a3d66;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Background Pemandangan Jepang */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: var(--japan-blue);
+        }
+
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+        }
+
+
+        h1 { text-align: center; font-style: italic; letter-spacing: 2px; }
+        
+        .menu-btn {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--japan-blue);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+
+        button:hover { background: #4a6295; }
+
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+
+        .active { display: block; }
+
+
+        .admin-only {
+            border-left: 4px solid #e74c3c;
+            padding-left: 15px;
+            margin-top: 10px;
+        }
+
+
+        textarea { width: 100%; height: 80px; margin-top: 10px; border-radius: 5px; border: 1px solid #ddd; }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <h1>🌸 Go Youn-jung Hub 🌸</h1>
+    <p style="text-align: center; font-size: 0.9em;">Aesthetic Japan Vibes</p>
+    <hr>
+
+
+    <div style="text-align: right; margin-bottom: 15px;">
+        <input type="email" id="userEmail" placeholder="Masukkan email untuk edit..." style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+    </div>
+
+
+    <div class="menu-btn">
+        <button onclick="showSection('profil')">1. Profil</button>
+        <button onclick="showSection('filmo')">2. Filmografi</button>
+        <button onclick="showSection('ig')">3. Instagram</button>
+        <button onclick="showSection('award')">4. Awards</button>
+    </div>
+    <button style="width: 100%; background: #d4a373;" onclick="showSection('qa')">5. Pertanyaan (Edit Publik)</button>
+
+
+    <hr>
+
+
+    <div id="profil" class="content-section active">
+        <h2>Profil</h2>
+        <div id="text-profil">Go Youn-jung adalah aktris asal Korea Selatan yang lahir pada 22 April 1996.</div>
+        <div class="admin-only" id="edit-profil" style="display:none;">
+            <textarea id="input-profil">Go Youn-jung adalah aktris asal Korea Selatan yang lahir pada 22 April 1996.</textarea>
+            <button onclick="saveEdit('profil')">Simpan Perubahan</button>
+        </div>
+    </div>
+
+
+    <div id="filmo" class="content-section">
+        <h2>Filmografi</h2>
+        <div id="text-filmo">Moving (2023), Alchemy of Souls (2022), Law School (2021).</div>
+        <div class="admin-only" id="edit-filmo" style="display:none;">
+            <textarea id="input-filmo">Moving (2023), Alchemy of Souls (2022), Law School (2021).</textarea>
+            <button onclick="saveEdit('filmo')">Simpan Perubahan</button>
+        </div>
+    </div>
+
+
+    <div id="ig" class="content-section">
+        <h2>Instagram</h2>
+        <p>Instagram Resmi: <a href="https://instagram.com/goyounjung" target="_blank">@goyounjung</a></p>
+    </div>
+
+
+    <div id="award" class="content-section">
+        <h2>Penghargaan</h2>
+        <div id="text-award">Best New Actress - Blue Dragon Series Awards (2024).</div>
+        <div class="admin-only" id="edit-award" style="display:none;">
+            <textarea id="input-award">Best New Actress - Blue Dragon Series Awards (2024).</textarea>
+            <button onclick="saveEdit('award')">Simpan Perubahan</button>
+        </div>
+    </div>
+
+
+    <div id="qa" class="content-section">
+        <h2>Pertanyaan (Publik)</h2>
+        <p>
